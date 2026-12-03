@@ -11,9 +11,13 @@ ENTRY = (
 
 
 def main() -> None:
+    # Gate: one UTF-8 line, 1-159 characters, not only whitespace.
+    assert 1 <= len(ENTRY) <= 159 and ENTRY.strip() and "\n" not in ENTRY
     output_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.txt").write_text(ENTRY, encoding="utf-8")
+    target = output_dir / "entry.txt"
+    target.write_text(ENTRY, encoding="utf-8")
+    assert target.read_text(encoding="utf-8") == ENTRY
 
 
 if __name__ == "__main__":
